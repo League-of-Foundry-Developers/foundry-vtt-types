@@ -47,8 +47,10 @@ describe(" Tests", () => {
         refreshSounds: undefined,
         soundFadeDuration: true,
         // deprecated since v13, until v15
+        // eslint-disable-next-line @typescript-eslint/no-deprecated
         initializeDarknessSources: true,
         // deprecated since v14, until v16
+        // eslint-disable-next-line @typescript-eslint/no-deprecated
         refreshEdges: true,
       }),
     ).toBeVoid();

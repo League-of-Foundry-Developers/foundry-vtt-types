@@ -1491,13 +1491,12 @@ declare namespace Document {
       ConfiguredSubType extends string,
     > = SystemConfig extends { readonly [_ in Name]: { readonly discriminate: "all" } }
       ? _DiscriminateUndefined<SystemMap[SubType]>
-      :
-          | ([Extract<SubType, ConfiguredSubType>] extends [never]
-              ? never
-              : _DiscriminateUndefined<SystemMap[Extract<SubType, ConfiguredSubType>]>)
-          | ([Exclude<SubType, ConfiguredSubType>] extends [never]
-              ? never
-              : SystemMap[Exclude<SubType, ConfiguredSubType>]);
+      : | ([Extract<SubType, ConfiguredSubType>] extends [never]
+            ? never
+            : _DiscriminateUndefined<SystemMap[Extract<SubType, ConfiguredSubType>]>)
+        | ([Exclude<SubType, ConfiguredSubType>] extends [never]
+            ? never
+            : SystemMap[Exclude<SubType, ConfiguredSubType>]);
 
     /** @internal */
     type _DiscriminateUndefined<T extends object | undefined> = _DiscriminatedUnion<
@@ -1611,11 +1610,10 @@ declare namespace Document {
       ConfiguredSubType extends string,
     > = SystemConfig extends { readonly [_ in Name]: { readonly discriminate: "all" } }
       ? DiscriminateSubType<SubType, TypeMap>
-      :
-          | DiscriminateSubType<Extract<SubType, ConfiguredSubType>, TypeMap>
-          | ([Exclude<SubType, ConfiguredSubType>] extends [never]
-              ? never
-              : TypeMap[Exclude<SubType, ConfiguredSubType>]);
+      : | DiscriminateSubType<Extract<SubType, ConfiguredSubType>, TypeMap>
+        | ([Exclude<SubType, ConfiguredSubType>] extends [never]
+            ? never
+            : TypeMap[Exclude<SubType, ConfiguredSubType>]);
 
     type DiscriminateSubType<
       SubType extends AllSubType,

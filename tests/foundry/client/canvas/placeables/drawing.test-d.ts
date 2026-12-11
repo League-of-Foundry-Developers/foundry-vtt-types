@@ -108,6 +108,7 @@ test("foundry/client/canvas/placeables/drawing", () => {
       refreshSize: true,
       refreshShape: true,
       refreshText: true,
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
       refreshFrame: true,
       refreshElevation: true,
     }),

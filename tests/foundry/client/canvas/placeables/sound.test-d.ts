@@ -89,6 +89,7 @@ test("foundry/client/canvas/placeables/sound", () => {
   expectTypeOf(sound["_applyRenderFlags"]()).toBeVoid();
   expectTypeOf(sound["_applyRenderFlags"]({})).toBeVoid();
   // all falsey values have no effect
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
   expectTypeOf(sound["_applyRenderFlags"]({ refreshElevation: false, refreshPosition: undefined })).toBeVoid();
   expectTypeOf(
     sound["_applyRenderFlags"]({
@@ -97,6 +98,7 @@ test("foundry/client/canvas/placeables/sound", () => {
       refreshField: true,
       refreshPosition: true,
       refreshState: true,
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
       refreshElevation: true,
     }),
   ).toBeVoid();
