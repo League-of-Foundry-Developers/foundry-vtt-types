@@ -20,6 +20,7 @@ test("foundry/client/applications/apps/image-popout", () => {
   expectTypeOf(fromPath).toEqualTypeOf<ImagePopout>();
 
   // The deprecated top-level `title` option is still accepted
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
   new ImagePopout({ src: "path/to/image.webp", title: "Legacy Title" });
 
   expectTypeOf(ImagePopout.DEFAULT_OPTIONS).toEqualTypeOf<ImagePopout.DefaultOptions>();

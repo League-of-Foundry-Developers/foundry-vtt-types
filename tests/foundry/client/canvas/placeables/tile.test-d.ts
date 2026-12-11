@@ -73,6 +73,7 @@ test("foundry/client/canvas/placeables/tile", () => {
       refreshRotation: true,
       refreshSize: true,
       refreshMesh: true,
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
       refreshFrame: true,
       refreshElevation: true,
       refreshPerception: true,

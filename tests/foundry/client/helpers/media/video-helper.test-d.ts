@@ -1,5 +1,5 @@
+/// <reference types="youtube" />
 import { expectTypeOf, test } from "vitest";
-import "youtube";
 
 import VideoHelper = foundry.helpers.media.VideoHelper;
 import SpriteMesh = foundry.canvas.containers.SpriteMesh;

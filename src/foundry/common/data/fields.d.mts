@@ -1696,12 +1696,11 @@ declare namespace SchemaField {
     DataField extends DataField.Internal.NestedFieldImplementation<infer Schema>
       ? PrefixString | PrefixArray | _FieldName<Schema, `${PrefixString}.`, PrefixArray, [...Depth, 1]>
       : DataField extends DataField.Internal.ElementFieldImplementation<infer Element>
-        ?
-            | PrefixString
-            | `${PrefixString}.element`
-            | PrefixArray
-            | [...PrefixArray, "element"]
-            | _DataFieldFieldName<Element, `${PrefixString}.element`, [...PrefixArray, "element"], [...Depth, 1]>
+        ? | PrefixString
+          | `${PrefixString}.element`
+          | PrefixArray
+          | [...PrefixArray, "element"]
+          | _DataFieldFieldName<Element, `${PrefixString}.element`, [...PrefixArray, "element"], [...Depth, 1]>
         : PrefixString | PrefixArray;
 
   type GetField<
