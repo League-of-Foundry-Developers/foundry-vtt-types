@@ -246,7 +246,7 @@ declare namespace DoorMesh {
     type: ConfiguredAnimationType;
 
     /** @remarks Default depends on the value of `double`; `"doubleL"` if truthy, `"single"` otherwise */
-    style: DoorStyle;
+    style?: DoorStyle | undefined;
   }
 
   /**
@@ -259,14 +259,17 @@ declare namespace DoorMesh {
   interface AnimationConfiguration extends InexactPartial<_AnimationConfiguration> {}
 
   /**
-   * The type of {@linkcode DoorMesh.animationConfig | DoorMesh#animationConfig}: the animation configuration with
-   * defaults applied.
+   * @remarks The type of {@linkcode DoorMesh.animationConfig | DoorMesh#animationConfig}: the animation configuration with
+   * defaults applied. `style` is only set if it was passed to {@linkcode DoorMesh.initialize | #initialize}; use
+   * {@linkcode DoorMesh.doorStyle | DoorMesh#doorStyle} for the style in use.
+   * @privateRemarks Foundry types this `Readonly<Required<DoorAnimationConfiguration>>`, but the object is never frozen and
+   * `style` has no default.
    */
-  interface ResolvedAnimationConfiguration extends Readonly<_AnimationConfiguration> {
+  interface ResolvedAnimationConfiguration extends _AnimationConfiguration {
     /**
      * Registered callbacks, assigned during initialization.
      */
-    readonly config: CONFIG.Wall.DoorAnimationConfig;
+    config: CONFIG.Wall.DoorAnimationConfig;
   }
 
   interface DoorStyles {

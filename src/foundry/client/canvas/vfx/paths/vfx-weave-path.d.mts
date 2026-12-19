@@ -23,7 +23,8 @@ export function generateWeavePoints(
   options?: WeavePathOptions,
 ): VFXPath.Position[];
 
-export interface WeavePathOptions {
+/** @internal */
+interface _WeavePathOptions {
   /**
    * Number of Hermite arcs (1 = single arc, 2 = up/down pair, etc.)
    * @defaultValue `1`
@@ -53,7 +54,9 @@ export interface WeavePathOptions {
    * @defaultValue `8`
    */
   segmentPoints?: number | undefined;
+}
 
+export interface WeavePathOptions extends _WeavePathOptions {
   /**
    * An array of auxiliary parameter names
    * @defaultValue `["elevation", "sort"]`
@@ -62,10 +65,8 @@ export interface WeavePathOptions {
 }
 
 /**
- * @remarks Omits `auxiliary`, which the path always replaces with `["control"]` so that each generated point carries its
- * `control`.
+ * @remarks `auxiliary` isn't accepted because the path always overwrites it with `["control"]`.
  * @privateRemarks Foundry types this `object & Pick<VFXPathOptions, "step"|"stepElevation">`; the remaining keys are
  * forwarded to {@linkcode generateWeavePoints}.
  */
-export interface WeavePathParams
-  extends Omit<WeavePathOptions, "auxiliary">, Pick<VFXPath.PathOptions, "step" | "stepElevation"> {}
+export interface WeavePathParams extends _WeavePathOptions, Pick<VFXPath.PathOptions, "step" | "stepElevation"> {}

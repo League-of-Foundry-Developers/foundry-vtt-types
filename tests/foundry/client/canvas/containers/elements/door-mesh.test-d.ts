@@ -71,6 +71,9 @@ describe("DoorMesh tests", () => {
     expectTypeOf(myDM.animationId).toBeString();
     expectTypeOf(myDM.animationConfig).toEqualTypeOf<DoorMesh.ResolvedAnimationConfiguration | undefined>();
     expectTypeOf(myDM.animationConfig!.config).toEqualTypeOf<CONFIG.Wall.DoorAnimationConfig>();
+    expectTypeOf(myDM.animationConfig!.style).toEqualTypeOf<DoorMesh.DoorStyle | undefined>();
+    // The config isn't frozen, so it's writable
+    myDM.animationConfig!.duration = 100;
     expectTypeOf(myDM.doorStyle).toEqualTypeOf<DoorMesh.DoorStyle | undefined>();
     expectTypeOf(myDM.refresh()).toEqualTypeOf<typeof myDM>();
 

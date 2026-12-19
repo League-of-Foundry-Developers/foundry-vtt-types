@@ -23,7 +23,8 @@ export function generateArcPoints(
   options?: ArcPathOptions,
 ): VFXPath.Position[];
 
-export interface ArcPathOptions {
+/** @internal */
+interface _ArcPathOptions {
   /**
    * Position along path where arc peaks (0-1)
    * @defaultValue `0.5`
@@ -53,7 +54,9 @@ export interface ArcPathOptions {
    * @defaultValue `1`
    */
   tangentScale?: number | undefined;
+}
 
+export interface ArcPathOptions extends _ArcPathOptions {
   /**
    * An array of auxiliary parameter names
    * @defaultValue `["elevation", "sort"]`
@@ -62,10 +65,8 @@ export interface ArcPathOptions {
 }
 
 /**
- * @remarks Omits `auxiliary`, which the path always replaces with `["control"]` so that each generated point carries its
- * `control`.
+ * @remarks `auxiliary` isn't accepted because the path always overwrites it with `["control"]`.
  * @privateRemarks Foundry types this `object & Pick<VFXPathOptions, "step"|"stepElevation">`; the remaining keys are
  * forwarded to {@linkcode generateArcPoints}.
  */
-export interface ArcPathParams
-  extends Omit<ArcPathOptions, "auxiliary">, Pick<VFXPath.PathOptions, "step" | "stepElevation"> {}
+export interface ArcPathParams extends _ArcPathOptions, Pick<VFXPath.PathOptions, "step" | "stepElevation"> {}

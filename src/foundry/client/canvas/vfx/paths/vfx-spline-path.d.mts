@@ -24,7 +24,8 @@ export function generateSplinePoints(
   options?: SplinePathOptions,
 ): VFXPath.Position[];
 
-export interface SplinePathOptions {
+/** @internal */
+interface _SplinePathOptions {
   /**
    * Number of points to generate (default: half of distance in pixels)
    * @defaultValue `Math.max(10, Math.floor(distance / 2))`
@@ -36,7 +37,9 @@ export interface SplinePathOptions {
    * @defaultValue `1`
    */
   tangentScale?: number | undefined;
+}
 
+export interface SplinePathOptions extends _SplinePathOptions {
   /**
    * An array of auxiliary parameter names
    * @defaultValue `["control"]`
@@ -45,10 +48,8 @@ export interface SplinePathOptions {
 }
 
 /**
- * @remarks Omits `auxiliary`, which the path always replaces with `["control"]` so that each generated point carries its
- * `control`.
+ * @remarks `auxiliary` isn't accepted because the path always overwrites it with `["control"]`.
  * @privateRemarks Foundry types this `object & Pick<VFXPathOptions, "step"|"stepElevation">`; the remaining keys are
  * forwarded to {@linkcode generateSplinePoints}.
  */
-export interface SplinePathParams
-  extends Omit<SplinePathOptions, "auxiliary">, Pick<VFXPath.PathOptions, "step" | "stepElevation"> {}
+export interface SplinePathParams extends _SplinePathOptions, Pick<VFXPath.PathOptions, "step" | "stepElevation"> {}
