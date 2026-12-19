@@ -26,6 +26,7 @@ describe("DetectionModeLightPerception tests", () => {
       point: { x: 50, y: 50, elevation: 20 },
       level,
       // deprecated since v13 until v15 (use the point's elevation instead)
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
       elevation: 20,
     },
     {

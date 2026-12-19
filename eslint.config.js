@@ -349,6 +349,11 @@ const rules = [
       "@typescript-eslint/no-non-null-assertion": "off",
 
       "@typescript-eslint/no-unsafe-declaration-merging": "off",
+
+      // These assume nominal classes and enums, but fvtt-types deliberately types them structurally,
+      // e.g. `AnyDocument`, `Uses<T>`, configured classes, and branded replacements for PIXI enums.
+      "@typescript-eslint/no-unsafe-class-instance-assignment": "off",
+      "@typescript-eslint/no-unsafe-enum-assignment": "off",
       "@typescript-eslint/no-unused-expressions": "off", // expectTypeOf seems to trip this rule.
       "@typescript-eslint/no-unused-vars": [
         "error",

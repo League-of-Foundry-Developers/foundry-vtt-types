@@ -79,6 +79,7 @@ test("foundry/client/canvas/placeables/light", () => {
   expectTypeOf(light["_applyRenderFlags"]()).toBeVoid();
   expectTypeOf(light["_applyRenderFlags"]({})).toBeVoid();
   // all falsey values have no effect
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
   expectTypeOf(light["_applyRenderFlags"]({ refreshElevation: false, refreshPosition: undefined })).toBeVoid();
   expectTypeOf(
     light["_applyRenderFlags"]({
@@ -87,6 +88,7 @@ test("foundry/client/canvas/placeables/light", () => {
       refreshField: true,
       refreshPosition: true,
       refreshState: true,
+      // eslint-disable-next-line @typescript-eslint/no-deprecated
       refreshElevation: true,
     }),
   ).toBeVoid();

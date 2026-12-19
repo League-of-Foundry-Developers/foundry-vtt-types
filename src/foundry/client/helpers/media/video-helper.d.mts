@@ -1,4 +1,4 @@
-import "youtube";
+/// <reference types="youtube" />
 import type { SpriteMesh } from "#client/canvas/containers/_module.d.mts";
 import type { Identity, InexactPartial, ValueOf } from "#utils";
 import type { ImageHelper } from "./_module.d.mts";

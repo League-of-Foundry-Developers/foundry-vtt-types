@@ -56,16 +56,20 @@ test("foundry/client/canvas/geometry/clockwise-sweep", () => {
     useThreshold: true,
 
     // deprecated since v13:
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
     includeDarkness: true,
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
     useInnerBounds: true,
 
     // deprecated since v14:
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
     edgeOptions: {
       source: true,
       wall: false,
       innerBounds: true,
       outerBounds: true,
     },
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
     wallDirectionMode: CONST.EDGE_DIRECTION_MODES.REVERSED,
   } satisfies ClockwiseSweepPolygon.Config;
 
@@ -91,11 +95,15 @@ test("foundry/client/canvas/geometry/clockwise-sweep", () => {
     useThreshold: undefined,
 
     // deprecated since v13:
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
     includeDarkness: undefined,
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
     useInnerBounds: undefined,
 
     // deprecated since v14:
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
     edgeOptions: undefined,
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
     wallDirectionMode: undefined,
   } satisfies ClockwiseSweepPolygon.Config;
 
