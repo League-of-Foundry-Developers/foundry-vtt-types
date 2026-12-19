@@ -6,7 +6,7 @@ import type VFXPath from "../vfx-path.d.mts";
  * @param params    - Spline interpolation parameters (default: `{}`)
  * @returns A generated arc path
  */
-declare function arcPath(waypoints: VFXPath.BasePathPoint[], params?: ArcPathOptions): VFXPath;
+declare function arcPath(waypoints: VFXPath.Position[], params?: ArcPathParams): VFXPath;
 
 export default arcPath;
 
@@ -18,12 +18,13 @@ export default arcPath;
  * @returns Array of path points
  */
 export function generateArcPoints(
-  origin: VFXPath.BasePathPoint,
-  destination: VFXPath.BasePathPoint,
+  origin: VFXPath.Position,
+  destination: VFXPath.Position,
   options?: ArcPathOptions,
-): VFXPath.BasePathPoint[];
+): VFXPath.Position[];
 
-export interface ArcPathOptions {
+/** @internal */
+interface _ArcPathOptions {
   /**
    * Position along path where arc peaks (0-1)
    * @defaultValue `0.5`
@@ -53,10 +54,19 @@ export interface ArcPathOptions {
    * @defaultValue `1`
    */
   tangentScale?: number | undefined;
+}
 
+export interface ArcPathOptions extends _ArcPathOptions {
   /**
    * An array of auxiliary parameter names
    * @defaultValue `["elevation", "sort"]`
    */
   auxiliary?: string[] | undefined;
 }
+
+/**
+ * @remarks `auxiliary` isn't accepted because the path always overwrites it with `["control"]`.
+ * @privateRemarks Foundry types this `object & Pick<VFXPathOptions, "step"|"stepElevation">`; the remaining keys are
+ * forwarded to {@linkcode generateArcPoints}.
+ */
+export interface ArcPathParams extends _ArcPathOptions, Pick<VFXPath.PathOptions, "step" | "stepElevation"> {}
